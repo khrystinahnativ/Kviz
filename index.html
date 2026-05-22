@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kvíz</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #ffd6e7;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .quiz-container {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .question-box {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    .question-box.active {
+        border: 3px solid #ff69b4;
+        background: #fff0f6;
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #ff1493;
+    }
+
+    .answer {
+        display: block;
+        background: #ffe4ef;
+        margin: 10px 0;
+        padding: 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .answer:hover {
+        background: #ffbfd9;
+    }
+
+    .correct {
+        background: #a8f0c6 !important;
+    }
+
+    .wrong {
+        background: #ff9e9e !important;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <div class="question-box active">
+        <h2>1. Jaké je hlavní město Česka?</h2>
+
+        <div class="answer" onclick="checkAnswer(this, true)">
+            • Praha
+        </div>
+
+        <div class="answer" onclick="checkAnswer(this, false)">
+            • Brno
+        </div>
+    </div>
+
+    <div class="question-box">
+        <h2>2. Kolik je 5 + 5?</h2>
+
+        <div class="answer" onclick="checkAnswer(this, false)">
+            • 8
+        </div>
+
+        <div class="answer" onclick="checkAnswer(this, true)">
+            • 10
+        </div>
+    </div>
+
+</div>
+
+<script>
+function checkAnswer(element, correct) {
+
+    let answers = element.parentElement.querySelectorAll('.answer');
+
+    answers.forEach(ans => {
+        ans.style.pointerEvents = "none";
+    });
+
+    if(correct){
+        element.classList.add("correct");
+    } else {
+        element.classList.add("wrong");
+    }
+}
+</script>
+
+</body>
+</html>
